@@ -281,6 +281,19 @@ class CleanupOutcomeTests(unittest.TestCase):
             self.records["post"][1].uri
         )
 
+    def test_malformed_timestamp_stops_before_deleting(self) -> None:
+        for value in (Mock(spec=[]), Mock(created_at=None)):
+            with self.subTest(value=value):
+                self.records["post"][0].value = value
+                self.client.delete_post.reset_mock()
+
+                with self.assertRaises(ValueError):
+                    main.fetch_and_process(
+                        "post", self.client, "test", self.logger
+                    )
+
+                self.client.delete_post.assert_not_called()
+
     def test_fetch_failure_still_exits_immediately(self) -> None:
         self.client.com.atproto.repo.list_records.side_effect = (
             exceptions.AtProtocolError("mock fetch failure")

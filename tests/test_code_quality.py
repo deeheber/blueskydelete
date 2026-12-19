@@ -25,7 +25,7 @@ class CodeQualityScriptTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = TemporaryDirectory(prefix="code quality ")
         self.addCleanup(self.temporary.cleanup)
-        self.root = Path(self.temporary.name)
+        self.root = Path(self.temporary.name).resolve()
         self.project = self.root / "project with spaces"
         self.project.mkdir()
         self.bin = self.root / "bin with spaces"
