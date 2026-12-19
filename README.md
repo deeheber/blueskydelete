@@ -6,10 +6,10 @@ Automatically cleans up your Bluesky posts, reposts, and likes older than a conf
 
 ## Quick Start
 
-> This project uses [uv](https://docs.astral.sh/uv/) `>=0.13.5,<0.14` for dependency management. See the [installation docs](https://docs.astral.sh/uv/getting-started/installation/).
+> This project uses [uv](https://docs.astral.sh/uv/) `>=0.14.0,<0.15` for dependency management. See the [installation docs](https://docs.astral.sh/uv/getting-started/installation/).
 
 1. **Clone this repo**
-2. **Use Python 3.14** (see `.python-version`)
+2. **Use Python 3.15** (see `.python-version`)
 3. **Install dependencies**: `uv sync`
 4. **Setup environment**:
    - **macOS/Linux**: `cp .env.sample .env` then edit `.env` with your values

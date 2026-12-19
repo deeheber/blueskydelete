@@ -209,7 +209,12 @@ def fetch_and_process(
     dry_run = os.getenv("DRY_RUN", DEFAULT_DRY_RUN).lower() == "true"
 
     for item in items:
-        item_timestamp = datetime.fromisoformat(item.value.created_at)
+        # list_records types value as any record kind; feed records
+        # always carry created_at.
+        created_at = getattr(item.value, "created_at", None)
+        if not isinstance(created_at, str):
+            raise ValueError("Record is missing a created_at timestamp")
+        item_timestamp = datetime.fromisoformat(created_at)
         if item_timestamp.tzinfo is None:
             raise ValueError("Record timestamp must include a timezone")
         item_timestamp = item_timestamp.astimezone(UTC)
@@ -258,7 +263,7 @@ def fetch_and_process(
                 f"🔄 DRY RUN: Would delete {collection_name} from {item_timestamp.strftime('%Y-%m-%d %H:%M:%S')}"
             )
             logger.warning(f"🔗 URI: {item.uri}")
-            logger.warning(f"📅 Created: {item.value.created_at}")
+            logger.warning(f"📅 Created: {created_at}")
 
             logger.debug(
                 f"📋 Item details (dry run):\n{item.model_dump_json(indent=2)}"
