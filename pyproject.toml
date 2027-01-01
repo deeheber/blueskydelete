@@ -6,7 +6,7 @@ authors = [
   {name = "Danielle Heberling"}
 ]
 dependencies = [
-  "atproto>=0.0.75,<0.1"
+  "atproto>=0.0.76,<0.1"
 ]
 
 [dependency-groups]
